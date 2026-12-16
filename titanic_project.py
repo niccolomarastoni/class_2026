@@ -1,19 +1,13 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+from local_functions.functions import get_data
 
-def get_data(url: str) -> pd.DataFrame:
-    '''
-    get_data: fetches data from a url and returns a pandas.DataFrame
-    url: a string that hosts the path to the csv
+url = 'https://raw.githubusercontent.com/datasciencedojo/datasets/refs/heads/master/titanic.csv'
+titanic_df = get_data(url)
+print(titanic_df.head())
 
-    example usage:
-    get_data('sample_data/california_housing_train.csv')
-    '''
-    try:
-        df = pd.read_csv(url)
-        return df
-    except:
-        print('invalid csv url/path')
-
-    
+titanic_df_bkp = titanic_df.copy()
+titanic_df = titanic_df.drop(['Cabin'], axis=1)
+titanic_df.info()
+print(titanic_df.describe().T)
