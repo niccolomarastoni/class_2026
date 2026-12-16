@@ -12,4 +12,10 @@ titanic_df = get_data(url)
 titanic_df_bkp = titanic_df.copy()
 titanic_df = titanic_df.drop(['Cabin'], axis=1)
 
-st.write(titanic_df)
+
+st.sidebar.write('sidebar')
+
+if st.sidebar.toggle('show df'):
+    st.write(titanic_df)
+
+
